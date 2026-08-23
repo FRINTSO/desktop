@@ -22,7 +22,6 @@ paru -S --noconfirm --needed \
 	nodejs \
 	npm \
 	love \
-	ghostty \
 	hyprpaper \
 	hyprshot \
 	hyprlock \

@@ -10,3 +10,13 @@ What I want editing experience to be like:
 - I prefer to code with 8 tabs regardless of language, but I don't want that to impact the files themselves, I want to view a file differently from how it should be stored. How it should be stored should be according to formatting settings
 - I'm thinking about not auto format on save, but maybe format on keybind?
 - Maybe make my prefered fileview option a togglable state. So that I can view the file for what it is, and then i can do <leader>+SOMETHING which turns it into 8 indent tabs, etc?
+
+Stuff I noticed when running this repo on new pc:
+- Some power settings stuff forced me to re-initialize my terminal style settings.
+- kitty didn't auto-install
+- It would be nice being able to have keybinds for up/down-scaling a monitor.
+- I can't copy through neovim (in or out)
+- I'm missing keybinds to change audio levels
+- No keys for toggling text wrapping in terminal + neovim
+- Exp. maybe would be nice to steer mouse through key binds
+- wl-clipboard not installed

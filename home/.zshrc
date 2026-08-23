@@ -1,7 +1,7 @@
 export EDITOR="nvim"
 export PATH="$HOME/desktop/bin:$HOME/.local/bin:$PATH"
 
-eval "$(keychain --eval --quiet ed25519_personal ed25519_work)"
+eval "$(keychain --eval --quiet id_ed25519_personal id_ed25519_work)"
 source <(fzf --zsh)
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
