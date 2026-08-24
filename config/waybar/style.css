@@ -1,3 +1,10 @@
+@define-color bg      rgba(16, 16, 16, 0.7);   /* module backgrounds        */
+@define-color fg      #b0b0b0;                  /* default readable text     */
+@define-color bright  #c0c0c0;                  /* active / focused          */
+@define-color muted   #686868;                  /* secondary / unfocused     */
+@define-color faint   #383838;                  /* barely visible, dividers  */
+@define-color warning #b06060;                  /* errors, critical state    */
+
 * {
 	font-family: JetbrainsMono Nerd Font;
 	font-size: 20px;
@@ -9,31 +16,34 @@
 
 #waybar {
 	background: transparent;
-	color: #c6d0f5;
+	color: @fg;
 	margin: 2px 2px;
 }
 
 #workspaces {
 	border-radius: 5px;
 	margin: 5px;
-	background: #101010;
+	background: @bg;
 	margin-left: 1rem;
 }
 
 #workspaces button {
-	color: #babbf1;
-	border-radius: 5px;
+	color: @muted;
+	background: transparent;
 	padding: 0.4rem;
+	box-shadow: none;
 }
 
 #workspaces button.active {
-	color: #99d1db;
-	border-radius: 5px;
+	color: @bright;
+	border-radius: 2px;
 }
 
 #workspaces button:hover {
-	color: #85c1dc;
-	border-radius: 5px;
+	color: @fg;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 2px;
 }
 
 #custom-music,
@@ -46,29 +56,29 @@
 #cpu,
 #memory,
 #custom-power {
-	background-color: #101010;
+	background-color: @bg;
 	padding: 0.5rem 1rem;
 	margin: 5px 0;
 	border-radius: 0px 5px 5px 0px;
 }
 
 #custom-stream_status {
-	background-color: #101010;
+	background-color: @bg;
 	padding: 0.5rem 1rem;
 	margin: 5px 0;
 	border-radius: 0px 5px 5px 0px;
 }
 
 #custom-stream_status.up {
-	color: #c3e88d;
+	color: @fg;
 }
 
 #custom-stream_status.warning {
-	color: #ff9e64;
+	color: @warning;
 }
 
 #custom-stream_status.down {
-	color: #ea999c;
+	color: @muted;
 }
 
 #memory {
@@ -76,25 +86,25 @@
 }
 
 #clock {
-	color: #8caaee;
+	color: @fg;
 	border-radius: 5px;
 	margin-right: 1rem;
 }
 
 #battery {
-	color: #a6d189;
+	color: @fg;
 }
 
 #battery.charging {
-	color: #a6d189;
+	color: @fg;
 }
 
 #battery.warning:not(.charging) {
-	color: #e78284;
+	color: @warning;
 }
 
 #backlight {
-	color: #e5c890;
+	color: @fg;
 }
 
 #backlight,
@@ -103,20 +113,20 @@
 }
 
 #pulseaudio {
-	color: #ea999c;
-	border-radius: 5px 0px 0px 5%;
+	color: @fg;
+	border-radius: 5px 0px 0px 5px;
 	margin-left: 1rem;
 }
 
 #custom-music {
-	color: #ca9ee6;
+	color: @muted;
 	border-radius: 5px;
 }
 
 #custom-power {
 	margin-right: 1rem;
 	border-radius: 0px 5px 5px 0px;
-	color: #e78284;
+	color: @muted;
 }
 
 #tray {

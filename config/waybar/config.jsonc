@@ -53,5 +53,6 @@
 			"default": ["", "", " "]
 		},
 		"on-click": "pavucontrol"
-	}
+	},
+	"reload_style_on_change": true
 }
