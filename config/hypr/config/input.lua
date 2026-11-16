@@ -1,10 +1,10 @@
 -- https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     input = {
-        kb_layout = "us,se",
+        kb_layout = "wlm",
         kb_variant = "",
         kb_model = "",
-        kb_options = "grp:switch",
+        kb_options = "",
         kb_rules = "",
 
         follow_mouse = 1,

@@ -1,0 +1,26 @@
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    // Start from the normal US layout
+    include "us(basic)"
+    // Make Right Alt (AltGr) a real AltGr
+    include "level3(ralt_switch)"
+
+    name[Group1] = "English (US, wlm)";
+
+    // Each line: [ normal, Shift, AltGr, AltGr+Shift ]
+
+    // Swedish – same keys you use today
+    key <AD11> { [ bracketleft, braceleft,  aring,      Aring      ] };  // [  → å Å
+    key <AC11> { [ apostrophe,  quotedbl,   adiaeresis, Adiaeresis ] };  // '  → ä Ä
+    key <AC10> { [ semicolon,   colon,      odiaeresis, Odiaeresis ] };  // ;  → ö Ö
+
+    // Spanish
+    key <AB06> { [ n, N, ntilde, Ntilde ] };                          // n  → ñ Ñ
+    key <AC01> { [ a, A, aacute, Aacute ] };                          // a  → á Á
+    key <AD03> { [ e, E, eacute, Eacute ] };                          // e  → é É
+    key <AD08> { [ i, I, iacute, Iacute ] };                          // i  → í Í
+    key <AD09> { [ o, O, oacute, Oacute ] };                          // o  → ó Ó
+    key <AD07> { [ u, U, uacute, Uacute ] };                          // u  → ú Ú
+    key <AB10> { [ slash, question, questiondown, questiondown ] };   // /  → ¿
+    key <AE01> { [ 1, exclam, exclamdown, exclamdown ] };             // 1  → ¡
+};
