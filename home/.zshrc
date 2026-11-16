@@ -3,7 +3,7 @@ export PATH="$HOME/desktop/bin:$HOME/.local/bin:$PATH"
 
 keys=(~/.ssh/id_ed25519_*(N))
 (( ${#keys} )) && eval "$(keychain --eval --quiet ${keys[@]:t})"
-# eval "$(keychain --eval --quiet ed25519_personal ed25519_work)"
+eval "$(keychain --eval --quiet ed25519_personal ed25519_work)"
 source <(fzf --zsh)
 
 # Prompt
