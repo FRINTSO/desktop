@@ -9,7 +9,27 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m region -z"))
 hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill waybar && waybar &"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.workspace.move({ monitor = "next" }))
+-- hl.dsp.workspace.move only accepts real monitor names, so resolve the
+-- next/previous monitor ourselves (wraps around).
+local function move_workspace_to_monitor(offset)
+    return function()
+        local monitors = hl.get_monitors()
+        local current = hl.get_active_monitor()
+        if not current or #monitors < 2 then
+            return
+        end
+
+        for i, monitor in ipairs(monitors) do
+            if monitor.name == current.name then
+                local target = monitors[(i - 1 + offset) % #monitors + 1]
+                hl.dispatch(hl.dsp.workspace.move({ monitor = target.name }))
+                return
+            end
+        end
+    end
+end
+
+hl.bind(mainMod .. " + SHIFT + M", move_workspace_to_monitor(1))
 
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(programs.terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
@@ -52,8 +72,8 @@ for i = 1, 10 do
 end
 
 -- h was +1 (next monitor), l was -1 (previous monitor)
-hl.bind(mainMod .. " + SHIFT + CTRL + h", hl.dsp.workspace.move({ monitor = "+" }))
-hl.bind(mainMod .. " + SHIFT + CTRL + l", hl.dsp.workspace.move({ monitor = "-" }))
+hl.bind(mainMod .. " + SHIFT + CTRL + h", move_workspace_to_monitor(1))
+hl.bind(mainMod .. " + SHIFT + CTRL + l", move_workspace_to_monitor(-1))
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

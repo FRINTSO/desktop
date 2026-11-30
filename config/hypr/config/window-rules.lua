@@ -23,10 +23,12 @@ hl.window_rule({
     workspace = "8",
 })
 
--- Red Dead Redemption 2 (Steam app 1174180): fullscreen, no opacity/blur/shadow.
+-- Red Dead Redemption 2 (Steam app 1174180): lives on the TV (workspace 8),
+-- fullscreen, no opacity/blur/shadow.
 hl.window_rule({
     name = "rdr2",
     match = { class = "^steam_app_1174180$" },
+    workspace = "8",
     fullscreen = true,
     opacity = "1.0 override 1.0 override",
     no_blur = true,
