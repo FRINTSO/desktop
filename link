@@ -26,6 +26,8 @@ link ~/desktop/config/hypr ~/.config/hypr
 link ~/desktop/config/rofi ~/.config/rofi
 link ~/desktop/config/waybar ~/.config/waybar
 link ~/desktop/config/tmux-sessionizer ~/.config/tmux-sessionizer
+mkdir -p ~/.config/jj
+link ~/desktop/config/jj/config.toml ~/.config/jj/config.toml
 link ~/desktop/config/systemd/user/batsignal.service.d ~/.config/systemd/user/batsignal.service.d
 
 echo "=== Linking home dotfiles ==="

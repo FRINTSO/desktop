@@ -5,6 +5,7 @@ source "$(dirname "$0")/lib.sh"
 # Packages
 sudo pacman -Sy --noconfirm --needed \
 	git \
+	jujutsu \
 	openssh \
 	git-delta \
 	github-cli
@@ -12,6 +13,7 @@ sudo pacman -Sy --noconfirm --needed \
 # Git config
 link home/.gitconfig ~/.gitconfig
 link home/.gitmessage ~/.gitmessage
+link config/jj/config.toml ~/.config/jj/config.toml
 
 if [[ ! -f ~/.ssh/id_ed25519 ]]; then
 	echo ""
