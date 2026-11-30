@@ -18,6 +18,10 @@ else
 	autoload -Uz compinit && compinit
 	HISTFILE=~/.zsh_history HISTSIZE=10000 SAVEHIST=10000
 	setopt share_history hist_ignore_dups
+	# zsh picks vi mode when $EDITOR contains "vi"; cachyos config resets this
+	bindkey -e
+	bindkey '^[[H' beginning-of-line '^[[F' end-of-line '^[[3~' delete-char
+	bindkey '^[[1;5C' forward-word '^[[1;5D' backward-word
 fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
