@@ -18,9 +18,9 @@ hl.monitor({
     scale = 1,
 })
 
--- LAPTOP
+-- LAPTOP — matched by panel so other laptops' eDP-1 use the fallback
 hl.monitor({
-    output = "eDP-1",
+    output = "desc:EDO EF10QBC64.C",
     mode = "preferred",
     position = "1080x1080",
     scale = 2,
