@@ -45,6 +45,7 @@ link config/hypr ~/.config/hypr
 link config/waybar ~/.config/waybar
 link config/rofi ~/.config/rofi
 link config/xkb ~/.config/xkb
+link config/systemd/user/batsignal.service.d ~/.config/systemd/user/batsignal.service.d
 
 # Services
 systemctl --user enable --now batsignal.service
