@@ -11,7 +11,14 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 	source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source /usr/share/cachyos-zsh-config/cachyos-config.zsh
+if [[ -r /usr/share/cachyos-zsh-config/cachyos-config.zsh ]]; then
+	source /usr/share/cachyos-zsh-config/cachyos-config.zsh
+else
+	source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
+	autoload -Uz compinit && compinit
+	HISTFILE=~/.zsh_history HISTSIZE=10000 SAVEHIST=10000
+	setopt share_history hist_ignore_dups
+fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
