@@ -15,6 +15,17 @@ diff-formatter = ":git"
   description(glob:"exp:*")
   | (::exp() ~ ::(trunk() | (bookmarks() ~ exp())))
 '''
+"topics()" = 'bookmarks(glob:"topic/*")'
+"open()"   = 'topics() ~ ::(stable | mirror)'
+
+[aliases]
+open = ["log", "--no-graph", "-r", "open()", "-T", "topic_line"]
+
+[template-aliases]
+topic_line = '''
+  separate("  ", bookmarks, commit_id.short(8),
+           committer.timestamp().ago(), description.first_line()) ++ "\n"
+'''
 
 [git]
 private-commits = 'private()'

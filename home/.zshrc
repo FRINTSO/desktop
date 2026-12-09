@@ -44,3 +44,28 @@ export NVM_DIR="$HOME/.config/nvm"
 
 # Turso
 export PATH="$PATH:/home/wlm/.turso"
+
+# opencode
+export PATH=/home/wlm/.opencode/bin:$PATH
+
+# bun completions
+[ -s "/home/wlm/.bun/_bun" ] && source "/home/wlm/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# OpenCode Bedrock credentials
+[ -f ~/.config/opencode/bedrock.env ] && source ~/.config/opencode/bedrock.env
+
+# beavercode
+export PATH=/home/wlm/.beavercode/bin:$PATH
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/wlm/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/home/wlm/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/wlm/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/wlm/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+
+# Tab completion for jt (jt help completion)
+[ -f ~/.config/jt/completion.zsh ] && source ~/.config/jt/completion.zsh
