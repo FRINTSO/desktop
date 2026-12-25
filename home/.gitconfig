@@ -52,7 +52,7 @@
 	helper = 
 	helper = !gh auth git-credential
 # Clone and fetch personal repos over HTTPS, which works without keys, but
-# push them with the personal SSH key that github-ssh sets up
+# push them with the personal SSH key that ssh-key sets up
 [url "git@github-personal:FRINTSO/"]
 	pushInsteadOf = https://github.com/FRINTSO/
 [commit]

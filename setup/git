@@ -14,8 +14,13 @@ link home/.gitconfig ~/.gitconfig
 link home/.gitmessage ~/.gitmessage
 link config/jj/config.toml ~/.config/jj/config.toml
 
+# SSH hosts (ssh rock, ssh vps, ...); keys stay on each device
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+link home/.ssh/config ~/.ssh/config
+
 # Same keys .zshrc loads: ed25519_<name> or id_ed25519_<name>, not the .pub
 if [[ -z $(find ~/.ssh -maxdepth 1 -name '*ed25519_*' ! -name '*.pub' 2>/dev/null) ]]; then
 	echo ""
-	echo "No SSH keys found. Run 'github-ssh' to set one up."
+	echo "No SSH keys found. Run 'ssh-key' to set them up."
 fi

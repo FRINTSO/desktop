@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Create this device's missing keys for the hosts in ~/.ssh/config and show
+# how to authorize them.
+# Usage: ssh-key [host...]   (default: every host in ~/.ssh/config)
+set -e
+
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+
+hosts=("$@")
+if ((!${#hosts[@]})); then
+	mapfile -t hosts < <(awk '$1 == "Host" && $2 !~ /[*?]/ { print $2 }' ~/.ssh/config)
+fi
+
+device=""
+authorize=()
+for host in "${hosts[@]}"; do
+	key=$(ssh -G "$host" | awk '$1 == "identityfile" { print $2; exit }')
+	key="${key/#\~/$HOME}"
+	if [[ -f $key ]]; then
+		echo "$host: key exists: $key"
+		continue
+	fi
+
+	if [[ -z $device ]]; then
+		read -rp "Name for this device (shown in authorized_keys): " -e -i "$(uname -n)" device
+	fi
+	echo ""
+	echo "$host: creating $key"
+	ssh-keygen -t ed25519 -f "$key" -C "$device"
+
+	if [[ $(ssh -G "$host" | awk '$1 == "hostname" { print $2 }') == github.com ]]; then
+		echo ""
+		echo "$host: add this key to the GitHub account (https://github.com/settings/ssh/new):"
+		echo "  $(cat "$key.pub")"
+	else
+		authorize+=("echo '$(cat "$key.pub")' | ssh $host 'cat >> ~/.ssh/authorized_keys'")
+	fi
+done
+
+if ((${#authorize[@]})); then
+	echo ""
+	echo "Run this on a machine that already has access:"
+	printf '  %s\n' "${authorize[@]}"
+	printf '%s\n' "${authorize[@]}" | "$(dirname "$0")/clip" 2>/dev/null &&
+		echo "(copied to the clipboard)"
+fi
