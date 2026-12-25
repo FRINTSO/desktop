@@ -1,4 +1,5 @@
 export EDITOR="nvim"
+command -v termux-open-url &>/dev/null && export BROWSER=termux-open-url
 # The repo is wherever ~/.zshrc links to, two levels up from this file
 DOTFILES="${${(%):-%x}:A:h:h}"
 export PATH="$DOTFILES/bin:$HOME/.local/bin:$PATH"
