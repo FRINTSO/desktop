@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+only_on arch
+
+pkgs tailscale
+as_root systemctl enable --now tailscaled
+
+# The device is named after the system hostname. Who may log in over
+# Tailscale SSH is set by the tailnet's SSH rules in the admin console.
+if tailscale status &>/dev/null; then
+	as_root tailscale set --ssh
+else
+	echo "Open the link below to add this device to the tailnet:"
+	as_root tailscale up --ssh
+fi
