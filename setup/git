@@ -14,7 +14,8 @@ link home/.gitconfig ~/.gitconfig
 link home/.gitmessage ~/.gitmessage
 link config/jj/config.toml ~/.config/jj/config.toml
 
-if [[ ! -f ~/.ssh/id_ed25519 ]]; then
+# Same keys .zshrc loads: ed25519_<name> or id_ed25519_<name>, not the .pub
+if [[ -z $(find ~/.ssh -maxdepth 1 -name '*ed25519_*' ! -name '*.pub' 2>/dev/null) ]]; then
 	echo ""
 	echo "No SSH keys found. Run 'github-ssh' to set one up."
 fi
