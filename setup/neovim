@@ -2,21 +2,30 @@
 set -e
 source "$(dirname "$0")/lib.sh"
 
-# Packages
-sudo pacman -S --noconfirm --needed \
-	neovim \
-	lua51 \
-	luarocks
+# Packages: neovim, what plugins build with, and what telescope searches with
+pkgs neovim lua51 luarocks make ripgrep fd stylua
+case $PLATFORM in
+arch) pkgs gcc tree-sitter-cli ;;
+termux)
+	# Mason's language servers are linked against glibc and do not run on
+	# Android, so take them from Termux instead. clang also brings clangd.
+	pkgs clang tree-sitter lua-language-server
+	;;
+esac
 
-sudo luarocks install luacheck
-paru -S --noconfirm --needed stylua
+command -v luacheck &>/dev/null || as_root luarocks install luacheck
 
-# Submodule
-git -C "$DOTFILES" submodule update --init --recursive config/nvim
+# Config. Only clone the submodule when it is missing, so a checkout you
+# are working in is left alone. The sync first replaces a URL stored by an
+# earlier failed init with the one in .gitmodules.
+if [[ ! -e "$DOTFILES/config/nvim/.git" ]]; then
+	git -C "$DOTFILES" submodule sync -- config/nvim
+	git -C "$DOTFILES" submodule update --init --recursive -- config/nvim
+fi
 
-# Link
 link config/nvim ~/.config/nvim
-
-# Unsure if these should live here:
 link home/.clang-format ~/.clang-format
 link home/.editorconfig ~/.editorconfig
+
+# Plugins, at the versions in lazy-lock.json
+nvim --headless "+Lazy! restore" +qa

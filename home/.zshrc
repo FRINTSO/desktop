@@ -1,5 +1,7 @@
 export EDITOR="nvim"
-export PATH="$HOME/desktop/bin:$HOME/.local/bin:$PATH"
+# The repo is wherever ~/.zshrc links to, two levels up from this file
+DOTFILES="${${(%):-%x}:A:h:h}"
+export PATH="$DOTFILES/bin:$HOME/.local/bin:$PATH"
 
 keys=(~/.ssh/(id_|)ed25519_*(N))
 keys=(${keys:#*.pub})
@@ -27,14 +29,19 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Plugins
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+# Plugins: from the system package on Arch, cloned by setup/shell on Termux
+for plugin in zsh-syntax-highlighting zsh-autosuggestions zsh-history-substring-search; do
+	for dir in /usr/share/zsh/plugins ~/.local/share; do
+		if [[ -r $dir/$plugin/$plugin.zsh ]]; then
+			source $dir/$plugin/$plugin.zsh
+			break
+		fi
+	done
+done
 
 bindkey -s ^f "tmux-sessionizer\n"
 
-alias clipboard="wl-copy"
+alias clipboard="clip"
 
 # Node
 export PATH="$HOME/.npm-global/bin:$PATH"
@@ -43,13 +50,13 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Turso
-export PATH="$PATH:/home/wlm/.turso"
+export PATH="$PATH:$HOME/.turso"
 
 # opencode
-export PATH=/home/wlm/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # bun completions
-[ -s "/home/wlm/.bun/_bun" ] && source "/home/wlm/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -59,13 +66,16 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [ -f ~/.config/opencode/bedrock.env ] && source ~/.config/opencode/bedrock.env
 
 # beavercode
-export PATH=/home/wlm/.beavercode/bin:$PATH
+export PATH=$HOME/.beavercode/bin:$PATH
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/home/wlm/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/home/wlm/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/home/wlm/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/wlm/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
 
 # Tab completion for jt (jt help completion)
 [ -f ~/.config/jt/completion.zsh ] && source ~/.config/jt/completion.zsh
+
+# Settings for this machine only, not tracked
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

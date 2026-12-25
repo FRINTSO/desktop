@@ -34,8 +34,8 @@ if [[ "$NEW" != "$OLD" ]]; then
 	echo "$NEW" > "$STATE_FILE"
 
 	if [[ "$NEW" == "UP" ]]; then
-		notify-send "Site UP" "$URL is reachable again"
+		notify "Site UP" "$URL is reachable again"
 	else
-		notify-send "Site DOWN" "$URL is not reachable"
+		notify "Site DOWN" "$URL is not reachable"
 	fi
 fi

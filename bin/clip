@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Copy stdin or the arguments to the system clipboard.
+if command -v termux-clipboard-set &>/dev/null; then
+	exec termux-clipboard-set "$@"
+else
+	exec wl-copy "$@"
+fi

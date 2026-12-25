@@ -20,7 +20,7 @@ while true; do
 	STATUS=$(check)
 
 	if [[ "$STATUS" =~ ^2|3 ]]; then
-		notify-send "Site is UP" "$URL is reachable again"
+		notify "Site is UP" "$URL is reachable again"
 		echo "UP detected → exiting"
 		exit 0
 	fi

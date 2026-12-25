@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eo pipefail
+source "$(dirname "$0")/lib.sh"
+only_on termux
+
+pkg upgrade -y
+pkgs termux-api curl tar xz-utils
+
+link home/.termux/termux.properties ~/.termux/termux.properties
+link home/.termux/colors.properties ~/.termux/colors.properties
+
+# Nerd Font, so the prompt and nvim icons render
+if [[ ! -f ~/.termux/font.ttf ]]; then
+	tmp="$(mktemp)"
+	curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz |
+		tar -xJO JetBrainsMonoNerdFontMono-Regular.ttf >"$tmp"
+	mv "$tmp" ~/.termux/font.ttf
+fi
+
+termux-reload-settings

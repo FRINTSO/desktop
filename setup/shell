@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+
+# Packages
+pkgs zsh fzf keychain zsh-completions
+
+plugins=(zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
+case $PLATFORM in
+arch) pkgs "${plugins[@]}" ;;
+termux)
+	for plugin in "${plugins[@]}"; do
+		clone "https://github.com/zsh-users/$plugin.git" ~/.local/share/"$plugin"
+	done
+	;;
+esac
+
+clone https://github.com/romkatv/powerlevel10k.git ~/.local/share/powerlevel10k
+
+# Set zsh as default shell
+if [[ "$(basename "$SHELL")" != "zsh" ]]; then
+	hash -r
+	case $PLATFORM in
+	arch) sudo chsh -s "$(command -v zsh)" "$USER" ;;
+	termux) chsh -s zsh ;;
+	esac
+fi
+
+# Link configs
+link home/.zshrc ~/.zshrc
+link home/.zprofile ~/.zprofile
+link home/.p10k.zsh ~/.p10k.zsh

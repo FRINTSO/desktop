@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -e
 cd "$(dirname "$0")"
+source setup/lib.sh
 
-git submodule update --init --recursive
+profile="${1:-$PLATFORM}"
+if [[ ! -f profiles/$profile ]]; then
+	echo "ERROR: no profile: profiles/$profile" >&2
+	echo "Usage: $0 [$(ls profiles | paste -sd '|')]" >&2
+	exit 1
+fi
 
-./setup/base
-./setup/git
-./setup/terminal
-./setup/neovim
-./setup/hyprland
+mapfile -t modules < <(grep -Ev '^[[:space:]]*(#|$)' "profiles/$profile")
+for module in "${modules[@]}"; do
+	./setup/"$module"
+done

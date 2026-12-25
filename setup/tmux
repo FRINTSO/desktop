@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+source "$(dirname "$0")/lib.sh"
+
+# Packages
+pkgs tmux fzf
+
+# Link configs
+link config/tmux ~/.config/tmux
+link config/tmux-sessionizer ~/.config/tmux-sessionizer

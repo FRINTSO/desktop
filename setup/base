@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -e
+source "$(dirname "$0")/lib.sh"
+only_on arch
 
-sudo pacman -S --noconfirm --needed base-devel git
+pkgs base-devel git
 
 if ! command -v paru &>/dev/null; then
 	git clone https://aur.archlinux.org/paru.git /tmp/paru-build

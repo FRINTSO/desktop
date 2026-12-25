@@ -47,9 +47,16 @@
 	diffFilter = delta --color-only
 [credential "https://github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
+# Clone and fetch personal repos over HTTPS, which works without keys, but
+# push them with the personal SSH key that github-ssh sets up
+[url "git@github-personal:FRINTSO/"]
+	pushInsteadOf = https://github.com/FRINTSO/
 [commit]
-	template = /home/wlm/.gitmessage
+	template = ~/.gitmessage
+# Settings for this machine only, not tracked
+[include]
+	path = ~/.gitconfig.local

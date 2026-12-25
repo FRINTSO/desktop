@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
 set -e
 source "$(dirname "$0")/lib.sh"
+only_on arch
 
 # Compositor
-sudo pacman -Sy --noconfirm --needed \
+pkgs \
 	hyprland \
 	hyprpaper \
 	hyprlock \
 	xdg-desktop-portal-hyprland \
 	xdg-desktop-portal-gtk
 
+# Terminal, clipboard and fonts
+pkgs \
+	kitty \
+	wl-clipboard \
+	ttf-jetbrains-mono-nerd \
+	ttf-nerd-fonts-symbols
+
 # Bar, launcher, tools
-sudo pacman -Sy --noconfirm --needed \
+pkgs \
 	waybar \
 	rofi-wayland \
 	brightnessctl \
@@ -19,29 +27,30 @@ sudo pacman -Sy --noconfirm --needed \
 	ttf-font-awesome
 
 # Notifications and battery
-sudo pacman -Sy --noconfirm --needed \
+pkgs \
 	mako \
 	libnotify \
 	batsignal
 
 # Audio
-sudo pacman -S --noconfirm --needed \
+pkgs \
 	pipewire \
 	wireplumber \
 	pipewire-pulse \
 	pipewire-alsa
 
 # File manager
-sudo pacman -S --noconfirm --needed yazi
+pkgs yazi
 
 # Browser
-sudo pacman -Sy --noconfirm --needed firefox
+pkgs firefox
 
 # AUR packages
 paru -S --noconfirm --needed hyprshot
 
 # Link configs
 link config/hypr ~/.config/hypr
+link config/kitty ~/.config/kitty
 link config/waybar ~/.config/waybar
 link config/rofi ~/.config/rofi
 link config/xkb ~/.config/xkb
