@@ -19,6 +19,10 @@ mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 link home/.ssh/config ~/.ssh/config
 
+# A fresh clone uses HTTPS so it works before this device has a GitHub
+# key; pushing goes over SSH with the personal key
+git -C "$DOTFILES" remote set-url --push origin git@github-personal:FRINTSO/desktop.git
+
 # Same keys .zshrc loads: ed25519_<name> or id_ed25519_<name>, not the .pub
 if [[ -z $(find ~/.ssh -maxdepth 1 -name '*ed25519_*' ! -name '*.pub' 2>/dev/null) ]]; then
 	echo ""
